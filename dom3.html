@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping List</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        .shopping-list {
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        .list-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px;
+            border-bottom: 1px solid #ddd;
+        }
+        .delete-btn {
+            background-color: #dc3545;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="container mt-5">
+        <div class="shopping-list">
+            <h2 class="text-center mb-4">My shopping list</h2>
+            
+            <form id="shoppingForm" class="mb-4">
+                <div class="input-group">
+                    <input type="text" class="form-control" id="itemInput" placeholder="Enter a new item">
+                    <button type="submit" class="btn btn-primary">Add item</button>
+                </div>
+            </form>
+            <ul id="shoppingList" class="list-group">
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        const shoppingForm = document.getElementById('shoppingForm');
+        const itemInput = document.getElementById('itemInput');
+        const shoppingList = document.getElementById('shoppingList');
+
+        function addItem(event) {
+            event.preventDefault();
+            
+            const itemText = itemInput.value.trim();
+            if (itemText !== '') {
+                const listItem = document.createElement('li');
+                listItem.className = 'list-group-item list-item';
+                
+                listItem.innerHTML = `
+                    <span>${itemText}</span>
+                    <button class="btn btn-sm btn-danger delete-btn">Delete</button>
+                `;
+                shoppingList.appendChild(listItem);
+                itemInput.value = '';
+                itemInput.focus();
+               
+                const deleteBtn = listItem.querySelector('.delete-btn');
+                deleteBtn.addEventListener('click', function() {
+                    shoppingList.removeChild(listItem);
+                });
+            }
+        }
+
+        shoppingForm.addEventListener('submit', addItem);
+        document.addEventListener('DOMContentLoaded', function() {
+            itemInput.focus();
+        });
+    </script>
+</body>
+</html>

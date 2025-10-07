@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Registration Form</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light p-5">
+
+  <div class="container col-md-6">
+    <h3 class="mb-4 text-center text-primary">Register</h3>
+    <form id="registerForm" class="p-4 border rounded bg-white shadow-sm">
+      <div class="mb-3">
+        <label class="form-label">Username</label>
+        <input type="text" class="form-control" id="username" required>
+        <small class="text-danger" id="userError"></small>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Password</label>
+        <input type="password" class="form-control" id="password" required>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Confirm Password</label>
+        <input type="password" class="form-control" id="confirm" required>
+        <small class="text-danger" id="passError"></small>
+      </div>
+
+      <button type="submit" id="registerBtn" class="btn btn-primary w-100" disabled>Register</button>
+    </form>
+
+    <p id="successMsg" class="text-success text-center mt-3"></p>
+  </div>
+
+  <script>
+    const username = document.getElementById("username");
+    const password = document.getElementById("password");
+    const confirmPass = document.getElementById("confirm");
+    const registerBtn = document.getElementById("registerBtn");
+    const userError = document.getElementById("userError");
+    const passError = document.getElementById("passError");
+    const form = document.getElementById("registerForm");
+    const successMsg = document.getElementById("successMsg");
+
+    function validate() {
+      let valid = true;
+      userError.textContent = "";
+      passError.textContent = "";
+
+      if (username.value.trim() === "") {
+        userError.textContent = "Username is required";
+        valid = false;
+      }
+
+      if (password.value !== confirmPass.value) {
+        passError.textContent = "Passwords do not match";
+        valid = false;
+      }
+
+      registerBtn.disabled = !valid;
+    }
+
+    username.addEventListener("input", validate);
+    password.addEventListener("input", validate);
+    confirmPass.addEventListener("input", validate);
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      successMsg.textContent = "✅ User registered successfully!";
+      form.reset();
+      registerBtn.disabled = true;
+    });
+  </script>
+</body>
+</html>
